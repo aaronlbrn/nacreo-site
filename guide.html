@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guide de Nacreo · Installer, brancher, dépanner</title>
+  <meta name="description" content="Le guide de Nacreo : installer l\'appli, brancher Claude Code, Codex, Antigravity et Claude Desktop, l\'utiliser au quotidien, dépanner et désinstaller.">
+  <meta name="theme-color" content="#0b0a10">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nacreo · La Dynamic Island de Windows">
+  <meta property="og:description" content="Approuve tes agents IA depuis le haut de l'écran. Musique, paroles synchronisées, presse-papiers, dock et widgets.">
+  <meta property="og:url" content="https://aaronlbrn.github.io/nacreo-site/guide.html">
+  <meta property="og:image" content="https://aaronlbrn.github.io/nacreo-site/assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body class="guide-page">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.4 5.6a9 9 0 0 1 0 12.8"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M6 12h4"/><path d="M8 10v4"/><path d="M15 13h.01"/><path d="M18 11h.01"/><rect width="20" height="12" x="2" y="6" rx="2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></symbol>
+    <symbol id="i-pointer" viewBox="0 0 24 24"><path d="M4.04 4.95a.7.7 0 0 1 .9-.9l15.6 6.3a.7.7 0 0 1-.06 1.32l-6.15 1.9a1.4 1.4 0 0 0-.94.94l-1.9 6.15a.7.7 0 0 1-1.32.06z"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.12a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z"/></symbol>
+    <symbol id="i-layout" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4.5v15a.8.8 0 0 0 1.2.7l12-7.5a.8.8 0 0 0 0-1.4l-12-7.5A.8.8 0 0 0 6 4.5z"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main" data-i18n="skip">Aller au contenu</a>
+
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="Nacreo, accueil">
+      <img src="assets/symbole.webp" alt="" width="32" height="32">
+      <span>Nacreo</span>
+    </a>
+    <div class="nav-end">
+      <a class="nav-guide" href="guide.html" data-i18n="navGuide" aria-current="page">Guide</a>
+      <div class="lang" role="group" aria-label="Langue" data-i18n-attr="aria-label:langLabel">
+        <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn btn-sm btn-primary" data-download href="https://github.com/aaronlbrn/nacreo-site/releases/latest/download/Nacreo-setup.exe">
+        <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>
+        <span data-i18n="ctaShort">Télécharger</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="g-hero">
+    <div class="wrap">
+      <h1 data-i18n="gTitle">Bien démarrer avec Nacreo</h1>
+      <p class="sec-lead" data-i18n="gLead">Installer l'appli, brancher tes agents, t'en servir au quotidien, et quoi faire si quelque chose cloche.</p>
+    </div>
+  </section>
+
+  <div class="wrap g-layout">
+    <nav class="g-toc" aria-label="Sommaire du guide" data-i18n-attr="aria-label:gTocLabel">
+      <p data-i18n="gToc">Sommaire</p>
+      <ol>
+          <li><a href="#installer" data-i18n="gS1">Installer</a></li>
+          <li><a href="#agents" data-i18n="gS2">Brancher tes agents</a></li>
+          <li><a href="#quotidien" data-i18n="gS3">Au quotidien</a></li>
+          <li><a href="#depannage" data-i18n="gS4">Dépannage</a></li>
+          <li><a href="#desinstaller" data-i18n="gS5">Désinstaller</a></li>
+      </ol>
+    </nav>
+    <div class="g-body">
+      <section class="g-sec" id="installer">
+        <h2 data-i18n="gS1">Installer</h2>
+        <p data-i18n-html="gI0">Nacreo marche sous Windows 10 et 11, en 64 bits. Il est gratuit.</p>
+        <ol class="g-steps">
+          <li><p data-i18n-html="gI1"><b>Télécharge l'installeur.</b> Le bouton Télécharger donne le .exe de la dernière version ; le .msi est dans <a href="https://github.com/aaronlbrn/nacreo-site/releases">toutes les versions</a>.</p></li>
+          <li><p data-i18n-html="gI2"><b>Lance-le.</b> Windows peut afficher « Windows a protégé votre ordinateur » : l'installeur n'est pas encore signé par un certificat payant. Clique sur <i>Informations complémentaires</i>, puis <i>Exécuter quand même</i>.</p></li>
+          <li><p data-i18n-html="gI3"><b>Une étincelle apparaît en haut de l'écran.</b> Une visite guidée présente l'appli en une minute : les flèches du clavier passent d'une étape à l'autre, Échap la ferme.</p></li>
+        </ol>
+        <figure class="g-fig"><img src="assets/guide/tour-fr.webp" width="1600" height="596" loading="lazy" alt="Première étape de la visite guidée : « Bienvenue dans Nacreo »." data-i18n-attr="src:gImgTour;alt:gAltTour"><figcaption data-i18n="gCapTour">La visite guidée s'ouvre au premier lancement.</figcaption></figure>
+        <h3 data-i18n="gI4t">Ouvrir les réglages</h3>
+        <p data-i18n-html="gI4">Clic sur l'icône Nacreo dans la zone de notification (parfois sous la flèche ^), puis <b>Réglages…</b> Tu peux aussi taper « réglages » dans la recherche (<kbd>Alt</kbd> + <kbd>Espace</kbd>). <kbd>Ctrl</kbd> + <kbd>F</kbd> trouve un réglage par son nom, et trois profils règlent tout d'un coup : <i>Essentiel</i>, <i>Complet</i> et <i>Économe</i>.</p>
+        <h3 data-i18n="gI5t">Mises à jour</h3>
+        <p data-i18n-html="gI5">Au lancement, Nacreo regarde s'il existe une nouvelle version et te prévient. Installe-la dans <b>Réglages</b> › <b>Général</b> › <b>Rechercher une mise à jour</b>. Coche <i>Installer les mises à jour toutes seules</i> pour ne plus y penser. Tes réglages sont gardés.</p>
+        <h3 data-i18n="gI6t">Démarrage avec Windows</h3>
+        <p data-i18n-html="gI6">Nacreo se lance avec Windows. Pour changer ça : <b>Réglages</b> › <b>Général</b> › <b>Lancer Nacreo avec Windows</b>. Pour revoir la visite guidée : menu de l'icône, <b>Visite guidée</b>.</p>
+        <figure class="g-fig"><img src="assets/guide/general-fr.webp" width="1590" height="520" loading="lazy" alt="Réglages › Général : Lancer Nacreo avec Windows, Rechercher une mise à jour, Installer les mises à jour toutes seules." data-i18n-attr="src:gImgGen;alt:gAltGen"><figcaption data-i18n="gCapGen">Réglages › Général : démarrage et mises à jour.</figcaption></figure>
+        <p class="g-note" data-i18n-html="gI7">Tu avais Windows Island ? L'installeur retire l'ancienne appli et garde tes réglages, tes hooks et le démarrage avec Windows.</p>
+      </section>
+      <section class="g-sec" id="agents">
+        <h2 data-i18n="gS2">Brancher tes agents</h2>
+        <p data-i18n-html="gA0">Nacreo voit le travail de tes agents grâce à des hooks : quelques lignes ajoutées à leurs réglages, qui préviennent l'island sur ton PC (127.0.0.1). Rien ne passe par Internet.</p>
+        <ol class="g-steps">
+          <li><p data-i18n-html="gA1"><b>Survole l'island et clique sur Installer.</b> Ou : <b>Réglages</b> › <b>Claude et agents</b> › <b>Connecter</b>.</p></li>
+          <li><p data-i18n-html="gA2"><b>Redémarre tes sessions</b> Claude Code, Codex ou Antigravity. C'est tout.</p></li>
+        </ol>
+        <figure class="g-fig"><img src="assets/guide/agents-fr.webp" width="1600" height="1047" loading="lazy" alt="Réglages › Claude et agents : agents connectés et boutons Réinstaller et Retirer." data-i18n-attr="src:gImgAgents;alt:gAltAgents"><figcaption data-i18n="gCapAgents">Réglages › Claude et agents : l'état des hooks, et de quoi les réinstaller ou les retirer.</figcaption></figure>
+        <p data-i18n-html="gA3">Nacreo relie Claude Code, et aussi Codex et Antigravity s'ils sont sur ton PC. Tes hooks existants sont gardés, avec une sauvegarde.</p>
+        <h3 data-i18n="gA4t">Agent par agent</h3>
+        <dl class="g-agents">
+          <dt>Claude Code</dt>
+          <dd data-i18n-html="gA5">Terminal, VS Code, JetBrains et l'onglet Code de Claude Desktop. Rien d'autre à faire.</dd>
+          <dt>Codex</dt>
+          <dd data-i18n-html="gA6">Au premier lancement après l'installation, Codex demande d'accepter les nouveaux hooks avec <code>/hooks</code>. Accepte-les une fois.</dd>
+          <dt>Antigravity</dt>
+          <dd data-i18n-html="gA7">L'island prend la main sur les commandes. <i>Autoriser</i> les lance, <i>Refuser</i> les bloque, <i>Antigravity</i> laisse l'app décider avec ses propres réglages.</dd>
+          <dt>Claude Desktop</dt>
+          <dd data-i18n-html="gA8">Chat et Cowork : rien à installer. Nacreo lit ses boutons d'approbation par l'accessibilité de Windows, et ton clic appuie sur le vrai bouton.</dd>
+        </dl>
+        <h3 data-i18n="gA9t">Les quatre boutons</h3>
+        <figure class="g-fig"><img src="assets/approve.webp" width="1264" height="496" loading="lazy" alt="Carte d'approbation de Nacreo : la commande npm install, et les boutons Refuser, Terminal, Toujours et Autoriser." data-i18n-attr="alt:altApprove"><figcaption data-i18n="gCapApprove">Une demande de Claude Code, avec ses quatre boutons.</figcaption></figure>
+        <ul class="g-list">
+          <li data-i18n-html="gA10"><b>Autoriser</b> : cette action, une fois.</li>
+          <li data-i18n-html="gA11"><b>Toujours</b> : autorise et ajoute la règle proposée par Claude Code, pour ne plus avoir à valider.</li>
+          <li data-i18n-html="gA12"><b>Refuser</b> : l'agent reçoit le refus.</li>
+          <li data-i18n-html="gA13"><b>Terminal</b> : laisse le dialogue habituel s'afficher dans le terminal.</li>
+        </ul>
+        <p data-i18n-html="gA14">Sans réponse au bout de 2 minutes, la main revient au terminal. Plusieurs demandes à la fois passent dans une file (1 / 3…).</p>
+      </section>
+      <section class="g-sec" id="quotidien">
+        <h2 data-i18n="gS3">Au quotidien</h2>
+        <h3 data-i18n="gD1t">La barre de 5 px</h3>
+        <p data-i18n-html="gD1">Au repos, l'island remonte en fine barre tout en haut de l'écran, et laisse passer les clics. Sa couleur dit l'état : gris au repos, orange quand un agent travaille, jaune quand il t'attend, vert pour la musique. Pour la faire descendre, garde la souris un court instant tout en haut de l'écran. Les approbations et les notifications descendent toutes seules.</p>
+        <h3 data-i18n="gD2t">Les gestes</h3>
+        <p data-i18n-html="gD2">Garde le clic gauche sur la pilule et glisse : à gauche ou à droite pour passer d'une activité à l'autre (musique, agent, match…), vers le bas pour la garder déployée, vers le haut pour la ranger.</p>
+        <h3 data-i18n="gD3t">La carte à onglets</h3>
+        <p data-i18n-html="gD3">Clique sur l'island : une carte s'ouvre, avec Agents, Musique, Presse-papiers, Volume, Usage et Étagère. Elle se referme quand la souris s'en va. Stats et QR code s'allument dans <b>Réglages</b> › <b>Island</b> ; Discord demande une petite appli Discord à toi, dans <b>Réglages</b> › <b>Avancé</b> › <b>Discord</b>.</p>
+        <figure class="g-fig"><img src="assets/tabs.webp" width="1264" height="496" loading="lazy" alt="Onglet Volume de la carte : sortie son et une barre par appli." data-i18n-attr="alt:altTabs"><figcaption data-i18n="gCapTabs">L'onglet Volume de la carte.</figcaption></figure>
+        <h3 data-i18n="gD4t">La recherche</h3>
+        <p data-i18n-html="gD4"><kbd>Alt</kbd> + <kbd>Espace</kbd> ouvre une barre au milieu de l'écran : applis, fichiers, actions de Windows, presse-papiers, calculs (<code>12*3,5</code>) et recherche sur le web. Les flèches pour choisir, <kbd>Entrée</kbd> pour ouvrir, <kbd>Tab</kbd> pour changer de catégorie, <kbd>Échap</kbd> pour fermer.</p>
+        <figure class="g-fig"><img src="assets/search.webp" width="1264" height="496" loading="lazy" alt="Barre de recherche de Nacreo : la saisie « spo » propose Spotify et une recherche sur le web." data-i18n-attr="alt:altSearch"><figcaption data-i18n="gCapSearch">Alt + Espace, puis quelques lettres.</figcaption></figure>
+        <h3 data-i18n="gD5t">Remplacer la barre des tâches</h3>
+        <p data-i18n-html="gD5"><b>Réglages</b> › <b>Barre des tâches</b> › <b>Remplacer la barre des tâches de Windows</b>, puis choisis le style : façon Windows 11 ou dock façon macOS. Pour revenir à la barre de Windows : clic droit sur le bouton Démarrer de Nacreo, <i>Désactiver le dock</i>, ou quitte Nacreo.</p>
+        <figure class="g-fig"><img src="assets/taskbar.webp" width="1264" height="496" loading="lazy" alt="Barre façon Windows 11 de Nacreo." data-i18n-attr="alt:altTaskbar"><figcaption data-i18n="gCapTaskbar">Le style façon Windows 11. Le dock façon macOS est dans le même menu.</figcaption></figure>
+        <h3 data-i18n="gD6t">Les widgets</h3>
+        <p data-i18n-html="gD6">Menu de l'icône, <b>Widgets du bureau…</b>, ou « widgets » dans la recherche. Active ceux que tu veux. Sur le bureau, garde le clic gauche enfoncé pour en déplacer un ; clic droit pour sa taille et ses réglages (ville, équipe, arrêt…).</p>
+        <figure class="g-fig"><img src="assets/guide/widgets-fr.webp" width="1600" height="1047" loading="lazy" alt="Fenêtre des widgets : horloge, météo, musique en cours et batteries, chacun avec son interrupteur." data-i18n-attr="src:gImgWidgets;alt:gAltWidgets"><figcaption data-i18n="gCapWidgets">La fenêtre des widgets : un interrupteur par widget.</figcaption></figure>
+        <h3 data-i18n="gD7t">Le fond d'écran animé</h3>
+        <p data-i18n-html="gD7"><b>Réglages</b> › <b>Musique</b> › <b>Fond d’écran animé par la musique</b>. Il se met en pause derrière une fenêtre agrandie, s'arrête pendant les jeux, et ton fond normal revient après 15 s sans musique.</p>
+        <h3 data-i18n="gD8t">Thèmes et forme</h3>
+        <p data-i18n-html="gD8"><b>Réglages</b> › <b>Apparence</b> : neuf thèmes, pilule flottante ou encoche, taille de 85 à 125 %. Tout s'applique tout de suite.</p>
+      </section>
+      <section class="g-sec" id="depannage">
+        <h2 data-i18n="gS4">Dépannage</h2>
+        <figure class="g-fig"><img src="assets/guide/diag-fr.webp" width="1600" height="1047" loading="lazy" alt="Réglages › Diagnostic : trois points à régler, chacun avec son bouton (Redémarrer, Rouvrir, Relancer)." data-i18n-attr="src:gImgDiag;alt:gAltDiag"><figcaption data-i18n="gCapDiag">Réglages › Diagnostic : ce qui ne va pas, et le bouton pour le réparer.</figcaption></figure>
+        <details class="qa">
+          <summary><span data-i18n="gT1q">Je ne vois pas l'island</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+          <p data-i18n-html="gT1a">Au repos, c'est une fine barre de 5 px tout en haut : garde la souris dessus un instant. Elle se cache aussi pendant un jeu ou une vidéo en plein écran. Avec plusieurs écrans, regarde <b>Réglages</b> › <b>Island</b> › <b>Écran</b>. Si Nacreo est fermé, relance-le depuis le menu Démarrer.</p>
+        </details>
+        <details class="qa">
+          <summary><span data-i18n="gT2q">Mon agent ne passe pas par l'island</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+          <p data-i18n-html="gT2a">Ouvre <b>Réglages</b> › <b>Diagnostic</b> : Nacreo y montre les agents trouvés et si leurs hooks sont installés, avec un bouton <i>Connecter</i>. Redémarre ensuite la session de l'agent. Pour Codex, accepte les hooks avec <code>/hooks</code>. Si le serveur local est en rouge (port pris par une autre appli), clique sur <i>Redémarrer</i>.</p>
+        </details>
+        <details class="qa">
+          <summary><span data-i18n="gT3q">Les paroles ne s'affichent pas, ou ce ne sont pas les bonnes</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+          <p data-i18n-html="gT3a">Les paroles viennent de lrclib.net. Il n'y en a pas pour ce qui joue dans un navigateur, ni pour un morceau introuvable ou instrumental. Si elles sont fausses, le bouton <i>Mauvaises paroles</i>, en bas de l'onglet Musique, les écarte pour ce morceau.</p>
+        </details>
+        <details class="qa">
+          <summary><span data-i18n="gT4q">La barre des tâches de Windows a disparu</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+          <p data-i18n-html="gT4a">Elle est remplacée par celle de Nacreo. Pour la retrouver : clic droit sur le bouton Démarrer de Nacreo, <i>Désactiver le dock</i>, ou quitte Nacreo. Si Nacreo a été arrêté de force, elle revient d'elle-même 2 secondes après. En dernier recours, redémarre l'Explorateur Windows depuis le Gestionnaire des tâches.</p>
+        </details>
+        <details class="qa">
+          <summary><span data-i18n="gT5q">Le fond d'écran animé ne s'affiche pas</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+          <p data-i18n-html="gT5a">C'est normal quand il est en pause : sans musique depuis 15 s, derrière une fenêtre agrandie ou pendant un jeu. Sinon, <b>Réglages</b> › <b>Diagnostic</b>, bouton <i>Rouvrir</i>.</p>
+        </details>
+        <details class="qa">
+          <summary><span data-i18n="gT6q">Signaler un problème</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+          <p data-i18n-html="gT6a"><b>Réglages</b> › <b>Diagnostic</b> › <b>Signaler un problème</b> : décris ce qui s'est passé, Nacreo joint sa version, celle de Windows et la fin de son journal, en masquant tes dossiers personnels. <i>Ouvrir sur GitHub</i> prépare un ticket : rien n'est envoyé tant que tu ne l'envoies pas toi-même. Tu peux aussi <a href="https://github.com/aaronlbrn/nacreo-site/issues/new">ouvrir un ticket</a> directement.</p>
+        </details>
+      </section>
+      <section class="g-sec" id="desinstaller">
+        <h2 data-i18n="gS5">Désinstaller</h2>
+        <h3 data-i18n="gU1t">Retirer seulement les hooks</h3>
+        <p data-i18n-html="gU1"><b>Réglages</b> › <b>Claude et agents</b> › <b>Retirer</b>. Tes agents reviennent à leurs réglages d'avant, et Nacreo reste installé.</p>
+        <h3 data-i18n="gU2t">Désinstaller Nacreo</h3>
+        <p data-i18n-html="gU2">Paramètres de Windows › Applications, puis Nacreo dans la liste › <b>Désinstaller</b>. Le désinstalleur arrête Nacreo, rend la barre des tâches de Windows, retire les hooks de Claude Code, Codex et Antigravity, et coupe le lancement avec Windows.</p>
+        <p class="g-note" data-i18n-html="gU3">Tes réglages, l'historique du presse-papiers et l'étagère restent dans <code>%APPDATA%\Nacreo</code>. Supprime ce dossier pour tout effacer.</p>
+      </section>
+
+      <div class="g-end">
+        <h2 data-i18n="gEnd">Une question qui n'est pas ici ?</h2>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" data-download href="https://github.com/aaronlbrn/nacreo-site/releases/latest/download/Nacreo-setup.exe">
+            <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>
+            <span data-i18n="cta">Télécharger pour Windows</span>
+          </a>
+          <a class="link" href="https://github.com/aaronlbrn/nacreo-site/issues/new"><span data-i18n="gAsk">Poser la question sur GitHub</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="index.html"><img src="assets/symbole.webp" alt="" width="24" height="24"><span>Nacreo</span></a>
+    <p class="dim" data-i18n="footNote">Nacreo n'est pas affilié à Apple, Anthropic, OpenAI ni Google. Les noms cités appartiennent à leurs propriétaires.</p>
+  </div>
+</footer>
+</body>
+</html>
