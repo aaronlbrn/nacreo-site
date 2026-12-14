@@ -1,7 +1,7 @@
 // Nacreo — site de présentation : langue FR/EN, démo de l'island, apparitions.
 
 // Lien de téléchargement : à changer ici seulement.
-const DOWNLOAD_URL = "https://github.com/aaronlbrn/nacreo-site/releases/latest";
+const DOWNLOAD_URL = "https://github.com/aaronlbrn/nacreo-site/releases/download/v2.4.2/Nacreo_2.4.2_x64-setup.exe";
 
 const EN = {
   skip: "Skip to content",
