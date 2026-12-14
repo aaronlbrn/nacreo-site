@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nacreo · La Dynamic Island de Windows</title>
+  <meta name="description" content="Nacreo pose une Dynamic Island en haut de l'écran de Windows : approuve Claude Code, Codex ou Antigravity sans revenir au terminal, et garde ta musique, tes paroles, ton presse-papiers et ton volume à portée de souris.">
+  <meta name="theme-color" content="#0b0c14">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nacreo · La Dynamic Island de Windows">
+  <meta property="og:description" content="Approuve tes agents IA depuis le haut de l'écran. Musique, paroles synchronisées, presse-papiers, dock et widgets.">
+  <meta property="og:url" content="https://aaronlbrn.github.io/nacreo-site/">
+  <meta property="og:image" content="https://aaronlbrn.github.io/nacreo-site/assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.4 5.6a9 9 0 0 1 0 12.8"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M6 12h4"/><path d="M8 10v4"/><path d="M15 13h.01"/><path d="M18 11h.01"/><rect width="20" height="12" x="2" y="6" rx="2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></symbol>
+    <symbol id="i-pointer" viewBox="0 0 24 24"><path d="M4.04 4.95a.7.7 0 0 1 .9-.9l15.6 6.3a.7.7 0 0 1-.06 1.32l-6.15 1.9a1.4 1.4 0 0 0-.94.94l-1.9 6.15a.7.7 0 0 1-1.32.06z"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.12a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z"/></symbol>
+    <symbol id="i-layout" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4.5v15a.8.8 0 0 0 1.2.7l12-7.5a.8.8 0 0 0 0-1.4l-12-7.5A.8.8 0 0 0 6 4.5z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main" data-i18n="skip">Aller au contenu</a>
+
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Nacreo, accueil">
+      <img src="assets/symbole.webp" alt="" width="32" height="32">
+      <span>Nacreo</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections" data-i18n-attr="aria-label:navLabel">
+      <a href="#agents" data-i18n="navAgents">Agents IA</a>
+      <a href="#bureau" data-i18n="navDesk">Bureau</a>
+      <a href="#fond" data-i18n="navWall">Fond animé</a>
+      <a href="#discrete" data-i18n="navCalm">Discrète</a>
+      <a href="#installer" data-i18n="navInstall">Installer</a>
+    </nav>
+    <div class="nav-end">
+      <div class="lang" role="group" aria-label="Langue" data-i18n-attr="aria-label:langLabel">
+        <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn btn-sm btn-primary" data-download href="https://github.com/aaronlbrn/nacreo-site/releases/latest">
+        <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>
+        <span data-i18n="ctaShort">Télécharger</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <p class="eyebrow"><span class="pill-dot" aria-hidden="true"></span><span data-i18n="eyebrow">Windows 10 et 11 · version 2.4</span></p>
+      <h1 data-i18n-html="h1">La Dynamic Island<br><span class="nacre">de Windows.</span></h1>
+      <p class="lead" data-i18n="lead">Nacreo se pose en haut de l'écran. Tu y approuves ce que Claude Code, Codex ou Antigravity veulent faire, sans revenir au terminal. Et ta musique, tes paroles, ton presse-papiers et ton volume restent à portée de souris.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" data-download href="https://github.com/aaronlbrn/nacreo-site/releases/latest">
+          <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>
+          <span data-i18n="cta">Télécharger pour Windows</span>
+        </a>
+        <a class="btn btn-ghost btn-lg" href="#demo">
+          <span data-i18n="ctaDemo">Essayer l'island</span>
+          <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+      <p class="hero-meta" data-i18n="heroMeta">Gratuit · installeur .exe ou .msi · français, anglais, allemand, espagnol, chinois</p>
+    </div>
+
+    <!-- Live island demo -->
+    <div class="wrap">
+      <div class="stage" id="demo">
+        <div class="screen" aria-hidden="false">
+          <div class="screen-wall" aria-hidden="true"></div>
+          <div class="island" id="island" data-state="approve">
+            <!-- working -->
+            <div class="st st-working">
+              <svg class="spark spin" aria-hidden="true"><use href="#i-spark"/></svg>
+              <span class="st-text"><b data-i18n="dWorking">Modifie App.tsx</b><span class="dim"> · mon-site</span></span>
+              <span class="dot dot-orange" aria-hidden="true"></span>
+            </div>
+            <!-- approve -->
+            <div class="st st-approve">
+              <div class="ap-head">
+                <svg class="ico ap-ico" aria-hidden="true"><use href="#i-terminal"/></svg>
+                <b data-i18n="dCommand">Commande</b>
+                <span class="dim ap-proj">mon-site</span>
+              </div>
+              <code class="ap-cmd">npm install --save-dev vitest</code>
+              <p class="ap-desc dim" data-i18n="dCmdDesc">Installer les dépendances de test</p>
+              <div class="ap-btns">
+                <button type="button" class="ib ib-deny" data-answer="deny" data-i18n="dDeny">Refuser</button>
+                <button type="button" class="ib ib-plain" data-answer="terminal">Terminal</button>
+                <button type="button" class="ib ib-dark" data-answer="always" data-i18n="dAlways">Toujours</button>
+                <button type="button" class="ib ib-allow" data-answer="allow" data-i18n="dAllow">Autoriser</button>
+              </div>
+              <div class="ap-timer" aria-hidden="true"><i></i></div>
+            </div>
+            <!-- answered -->
+            <div class="st st-answered">
+              <svg class="ico ok" aria-hidden="true"><use href="#i-check"/></svg>
+              <span class="st-text"><b id="answerText" data-i18n="dAllowed">Autorisé</b><span class="dim" data-i18n="dDemoNote"> · démo, rien n'est envoyé</span></span>
+            </div>
+            <!-- music -->
+            <div class="st st-music">
+              <span class="cover" aria-hidden="true"></span>
+              <span class="st-text lyric" data-i18n="dLyric">Et la ville s'allume sous mes pas</span>
+              <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            </div>
+            <!-- done -->
+            <div class="st st-done">
+              <svg class="ico ok" aria-hidden="true"><use href="#i-check"/></svg>
+              <span class="st-text"><b data-i18n="dDone">Tâche terminée</b><span class="dim" data-i18n="dDoneSub"> · 3 tests ajoutés, tous verts</span></span>
+            </div>
+          </div>
+          <div class="screen-window" aria-hidden="true">
+            <div class="win-bar"><i></i><i></i><i></i><span>Terminal — claude</span></div>
+            <pre class="win-body"><span class="c-mute">&gt;</span> <span data-i18n="dTermPrompt">ajoute des tests pour le panier</span>
+<span class="c-orange">●</span> Read src/cart.ts
+<span class="c-orange">●</span> Edit src/App.tsx
+<span class="c-orange">●</span> Bash npm install --save-dev vitest
+  <span class="c-mute" data-i18n="dTermWait">… en attente de l'island</span></pre>
+          </div>
+        </div>
+        <div class="stage-ctrl" role="group" aria-label="États de l'island" data-i18n-attr="aria-label:statesLabel">
+          <button type="button" data-goto="working" aria-pressed="false"><span class="dot dot-orange" aria-hidden="true"></span><span data-i18n="sWorking">Activité</span></button>
+          <button type="button" data-goto="approve" aria-pressed="true"><span class="dot dot-yellow" aria-hidden="true"></span><span data-i18n="sApprove">Approbation</span></button>
+          <button type="button" data-goto="done" aria-pressed="false"><span class="dot dot-white" aria-hidden="true"></span><span data-i18n="sDone">Terminé</span></button>
+          <button type="button" data-goto="music" aria-pressed="false"><span class="dot dot-green" aria-hidden="true"></span><span data-i18n="sMusic">Musique</span></button>
+          <button type="button" class="autoplay" id="autoplay" aria-pressed="true"><span data-i18n="sAuto">Défilement auto</span></button>
+        </div>
+        <p class="stage-hint" data-i18n="stageHint">Clique sur « Autoriser » ou « Refuser » : c'est exactement la carte que tu verras.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AGENTS ============ -->
+  <section class="section" id="agents">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker" data-i18n="agKicker">Pour les agents IA</p>
+        <h2 data-i18n="agTitle">Tes agents demandent. Tu réponds d'en haut.</h2>
+        <p class="sec-lead" data-i18n="agLead">Quand un agent veut lancer une commande ou modifier un fichier, la demande descend dans l'island avec la commande, le fichier ou l'outil. Refuser, Toujours, Autoriser : un clic, et ton terminal garde le focus.</p>
+      </div>
+
+      <div class="agents">
+        <article class="agent">
+          <h3>Claude Code</h3>
+          <p class="dim" data-i18n="agCC">Terminal, VS Code, JetBrains et l'onglet Code de Claude Desktop.</p>
+          <ul class="ticks">
+            <li data-i18n="agCC1">Autoriser, Toujours, Refuser</li>
+            <li data-i18n="agActivity">Activité et fin de tâche</li>
+          </ul>
+        </article>
+        <article class="agent">
+          <h3>Claude Desktop</h3>
+          <p class="dim" data-i18n="agCD">Chat et Cowork, lus par l'accessibilité de Windows, dans toutes ses langues.</p>
+          <ul class="ticks">
+            <li data-i18n="agCD1">Ton clic appuie sur le vrai bouton</li>
+            <li data-i18n="agActivity">Activité et fin de tâche</li>
+          </ul>
+        </article>
+        <article class="agent">
+          <h3>Codex</h3>
+          <p class="dim" data-i18n="agCX">La CLI d'OpenAI, reliée par ses hooks.</p>
+          <ul class="ticks">
+            <li data-i18n="agCX1">Autoriser, Refuser</li>
+            <li data-i18n="agActivity">Activité et fin de tâche</li>
+          </ul>
+        </article>
+        <article class="agent">
+          <h3>Antigravity</h3>
+          <p class="dim" data-i18n="agAG">L'app, l'IDE et la CLI de Google.</p>
+          <ul class="ticks">
+            <li data-i18n="agAG1">Approbation des commandes</li>
+            <li data-i18n="agActivity">Activité et fin de tâche</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="split">
+        <figure class="shot">
+          <img src="assets/approve.webp" width="1264" height="496" loading="lazy" alt="Carte d'approbation de Nacreo : la commande npm install, et les boutons Refuser, Terminal, Toujours et Autoriser." data-i18n-attr="alt:altApprove">
+        </figure>
+        <ul class="facts">
+          <li>
+            <svg class="ico" aria-hidden="true"><use href="#i-layout"/></svg>
+            <div><b data-i18n="f1t">Plusieurs sessions à la fois</b><p class="dim" data-i18n="f1d">Les demandes passent dans une file (1 / 3…), avec une barre qui montre le temps restant.</p></div>
+          </li>
+          <li>
+            <svg class="ico" aria-hidden="true"><use href="#i-activity"/></svg>
+            <div><b data-i18n="f2t">L'usage de tes abonnements</b><p class="dim" data-i18n="f2d">La part utilisée de Claude, Codex et Antigravity : la fenêtre de 5 h, la semaine, l'heure de remise à zéro.</p></div>
+          </li>
+          <li>
+            <svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>
+            <div><b data-i18n="f3t">Tout reste sur ton PC</b><p class="dim" data-i18n="f3d">Des hooks HTTP vers 127.0.0.1, sans script à installer. Island fermée : l'agent continue normalement.</p></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="flow" aria-label="Fonctionnement" data-i18n-attr="aria-label:flowLabel">
+        <div class="flow-node"><svg class="ico" aria-hidden="true"><use href="#i-terminal"/></svg><span data-i18n="flow1">Ton agent</span></div>
+        <div class="flow-line"><span>hook HTTP</span></div>
+        <div class="flow-node"><code>127.0.0.1</code></div>
+        <div class="flow-line"><span data-i18n="flow2">demande</span></div>
+        <div class="flow-node flow-island"><img src="assets/symbole.webp" alt="" width="20" height="20"><span>Island</span></div>
+        <div class="flow-line flow-back"><span data-i18n="flow3">ton clic</span></div>
+        <div class="flow-node"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="flow4">allow / deny</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BUREAU ============ -->
+  <section class="section section-alt" id="bureau">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker" data-i18n="dkKicker">Pour ton bureau</p>
+        <h2 data-i18n="dkTitle">Tout ce que tu regardes dix fois par jour, au même endroit.</h2>
+        <p class="sec-lead" data-i18n="dkLead">Survole l'island : une carte à onglets s'ouvre. Elle se referme quand la souris s'en va.</p>
+      </div>
+
+      <div class="bento">
+        <article class="tile tile-wide tile-music">
+          <div class="tile-txt">
+            <svg class="ico tile-ico" aria-hidden="true"><use href="#i-music"/></svg>
+            <h3 data-i18n="bMusicT">Musique et paroles synchronisées</h3>
+            <p class="dim" data-i18n-html="bMusicD">Pochette, contrôles, barre de progression. Les paroles défilent ligne par ligne, parfois mot par mot ; clique sur une ligne pour y sauter. <a href="#fond">Elles peuvent même animer ton fond d'écran.</a></p>
+          </div>
+          <div class="lyrics" aria-hidden="true">
+            <p class="ly ly-past" data-i18n="ly1">On roulait sans savoir où</p>
+            <p class="ly ly-now" data-i18n="ly2">Et la ville s'allume sous mes pas</p>
+            <p class="ly" data-i18n="ly3">Les néons comptent les heures</p>
+            <p class="ly" data-i18n="ly4">Jusqu'au matin</p>
+          </div>
+        </article>
+
+        <article class="tile tile-tall">
+          <svg class="ico tile-ico" aria-hidden="true"><use href="#i-layout"/></svg>
+          <h3 data-i18n="bTabsT">Une carte, neuf onglets</h3>
+          <ul class="chips">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-terminal"/></svg><span data-i18n="tAgents">Agents</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-music"/></svg><span data-i18n="tMusic">Musique</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-volume"/></svg><span data-i18n="tDiscord">Discord</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-clipboard"/></svg><span data-i18n="tClip">Presse-papiers</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-volume"/></svg><span data-i18n="tVolume">Volume</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-activity"/></svg><span data-i18n="tStats">Stats</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-activity"/></svg><span data-i18n="tUsage">Usage</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-qr"/></svg><span data-i18n="tQR">QR code</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-inbox"/></svg><span data-i18n="tShelf">Étagère</span></li>
+          </ul>
+          <img class="tile-img" src="assets/tabs.webp" width="1264" height="496" loading="lazy" alt="Onglet Volume de la carte : sortie son et une barre par appli." data-i18n-attr="alt:altTabs">
+        </article>
+
+        <article class="tile">
+          <svg class="ico tile-ico" aria-hidden="true"><use href="#i-clipboard"/></svg>
+          <h3 data-i18n="bClipT">Presse-papiers</h3>
+          <p class="dim" data-i18n="bClipD">Texte, liens, images et fichiers. Un clic pour recopier, une épingle pour garder.</p>
+        </article>
+
+        <article class="tile">
+          <svg class="ico tile-ico" aria-hidden="true"><use href="#i-inbox"/></svg>
+          <h3 data-i18n="bShelfT">Étagère</h3>
+          <p class="dim" data-i18n="bShelfD">Dépose des fichiers sur l'island, glisse-les plus tard vers l'Explorateur, Discord ou un navigateur.</p>
+        </article>
+
+        <article class="tile tile-wide tile-media">
+          <div class="tile-txt">
+            <svg class="ico tile-ico" aria-hidden="true"><use href="#i-search"/></svg>
+            <h3 data-i18n="bSearchT">Recherche façon Spotlight</h3>
+            <p class="dim" data-i18n-html="bSearchD"><kbd>Alt</kbd> + <kbd>Espace</kbd> : applis, fichiers, actions, presse-papiers, calculs et web, dans une barre de verre.</p>
+          </div>
+          <img src="assets/search.webp" width="1264" height="496" loading="lazy" alt="Barre de recherche de Nacreo : la saisie « spo » propose Spotify et une recherche sur le web." data-i18n-attr="alt:altSearch">
+        </article>
+
+        <article class="tile tile-wide tile-media">
+          <div class="tile-txt">
+            <svg class="ico tile-ico" aria-hidden="true"><use href="#i-layout"/></svg>
+            <h3 data-i18n="bDockT">Une autre barre des tâches</h3>
+            <p class="dim" data-i18n="bDockD">Façon Windows 11 ou dock façon macOS, avec aperçus en direct des fenêtres. Un clic pour revenir à la barre de Windows.</p>
+            <div class="seg" role="group" aria-label="Style du dock" data-i18n-attr="aria-label:dockLabel">
+              <button type="button" data-dock="taskbar" aria-pressed="true" data-i18n="dockWin">Windows 11</button>
+              <button type="button" data-dock="dock" aria-pressed="false">macOS</button>
+            </div>
+          </div>
+          <img id="dockImg" src="assets/taskbar.webp" width="1264" height="496" loading="lazy" alt="Barre façon Windows 11 de Nacreo." data-i18n-attr="alt:altTaskbar">
+        </article>
+
+        <article class="tile tile-wide tile-media">
+          <div class="tile-txt">
+            <svg class="ico tile-ico" aria-hidden="true"><use href="#i-layout"/></svg>
+            <h3 data-i18n="bWidgetsT">Widgets du bureau</h3>
+            <p class="dim" data-i18n="bWidgetsD">Horloge, météo, musique, pomodoro, photos, spectre audio, batteries, scores de foot, F1, tennis, transports.</p>
+          </div>
+          <img src="assets/widgets.webp" width="1264" height="496" loading="lazy" alt="Six widgets de Nacreo : horloge, météo, score de football, pomodoro, spectre audio et batteries." data-i18n-attr="alt:altWidgets">
+        </article>
+
+        <article class="tile tile-wide">
+          <svg class="ico tile-ico" aria-hidden="true"><use href="#i-palette"/></svg>
+          <h3 data-i18n="bThemesT">Neuf thèmes, en direct</h3>
+          <p class="dim" data-i18n="bThemesD">Verre teinté par ton fond d'écran, Graphite, Minuit, Aurore, Braise, Citron vert, Framboise, Noir pur pour l'OLED et Papier, le thème clair. Pilule flottante ou encoche.</p>
+          <ul class="themes" aria-hidden="true">
+            <li style="--g:12 14 18;--a:#0a84ff"><i></i><span data-i18n="th1">Verre</span></li>
+            <li style="--g:44 44 48;--a:#a1a1aa"><i></i><span data-i18n="th2">Graphite</span></li>
+            <li style="--g:16 24 70;--a:#5b8cff"><i></i><span data-i18n="th3">Minuit</span></li>
+            <li style="--g:8 48 52;--a:#34d6a8"><i></i><span data-i18n="th4">Aurore</span></li>
+            <li style="--g:70 28 12;--a:#ff7a45"><i></i><span data-i18n="th5">Braise</span></li>
+            <li style="--g:30 48 10;--a:#a3e635"><i></i><span data-i18n="th6">Citron vert</span></li>
+            <li style="--g:66 16 44;--a:#ff5c9a"><i></i><span data-i18n="th7">Framboise</span></li>
+            <li style="--g:0 0 0;--a:#f5f5f7"><i></i><span data-i18n="th8">Noir pur</span></li>
+            <li style="--g:246 246 248;--a:#0071e3" class="light"><i></i><span data-i18n="th9">Papier</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOND D'ÉCRAN ============ -->
+  <section class="section wall" id="fond">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker" data-i18n="wKicker">Fond d'écran animé</p>
+        <h2 data-i18n="wTitle">Ta musique devient ton fond d'écran.</h2>
+        <p class="sec-lead" data-i18n="wLead">Une nébuleuse remplace le fond du bureau, derrière tes icônes. Pendant la musique, les paroles y arrivent mot par mot, façon lyric edit, et l'image bat sur les basses à la couleur de la pochette.</p>
+      </div>
+
+      <figure class="wall-stage">
+        <div class="desk" id="wallDesk">
+          <img class="wall-poster" src="assets/wallpaper-poster.webp" width="1600" height="900" loading="lazy" alt="Le fond d'écran animé de Nacreo : le mot « glow » en grosse lettre rose lumineuse sur une nébuleuse violette." data-i18n-attr="alt:wAlt">
+          <div class="wall-frame" id="wallFrame"></div>
+          <div class="desk-island" aria-hidden="true">
+            <span class="cover cover-sun"></span>
+            <span class="st-text"><b>Falling Star</b><span class="dim"> · Spotify</span></span>
+            <span class="eq"><i></i><i></i><i></i><i></i></span>
+          </div>
+          <button type="button" class="wall-play" id="wallPlay" hidden>
+            <svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>
+            <span data-i18n="wPlay">Lancer l'animation</span>
+          </button>
+        </div>
+        <figcaption class="dim" data-i18n="wCaption">Le vrai fond d'écran de Nacreo, en direct dans ta page, sur une chanson et des paroles inventées pour la démo.</figcaption>
+      </figure>
+
+      <div class="wall-styles" role="group" aria-label="Style des paroles" data-i18n-attr="aria-label:wStylesLabel">
+        <button type="button" data-wstyle="line" aria-pressed="true" data-i18n="wsAuto">Auto</button>
+        <button type="button" data-wstyle="big" aria-pressed="false" data-i18n="wsBig">Gros mots</button>
+        <button type="button" data-wstyle="type" aria-pressed="false" data-i18n="wsType">Machine à écrire</button>
+        <button type="button" data-wstyle="pill" aria-pressed="false" data-i18n="wsPill">Pilule</button>
+        <button type="button" data-wstyle="collage" aria-pressed="false" data-i18n="wsCollage">Collage</button>
+        <button type="button" data-wstyle="search" aria-pressed="false" data-i18n="wsSearch">Recherche</button>
+        <button type="button" data-wstyle="message" aria-pressed="false" data-i18n="wsMessage">Message</button>
+        <button type="button" data-wstyle="call" aria-pressed="false" data-i18n="wsCall">Appel entrant</button>
+        <button type="button" data-wstyle="fisheye" aria-pressed="false">Fisheye</button>
+        <button type="button" data-wstyle="tape" aria-pressed="false" data-i18n="wsTape">Bande</button>
+        <button type="button" data-wstyle="reel" aria-pressed="false" data-i18n="wsReel">Bobine</button>
+      </div>
+
+      <ul class="wall-facts">
+        <li>
+          <h3 data-i18n="w1t">Dix styles de paroles</h3>
+          <p class="dim" data-i18n="w1d">Par défaut, le style change à chaque ligne. Tu peux en fixer un, ou le faire changer sur les mots forts : un coup de basse, un mot long.</p>
+        </li>
+        <li>
+          <h3 data-i18n="w2t">Chaque mot à son heure</h3>
+          <p class="dim" data-i18n="w2d">Avec des paroles datées au mot, chaque mot arrive à l'instant exact. Sinon, ils sont placés selon leurs syllabes.</p>
+        </li>
+        <li>
+          <h3 data-i18n="w3t">Sobre quand il faut</h3>
+          <p class="dim" data-i18n="w3d">Pause dès qu'une fenêtre agrandie cache l'écran, arrêt pendant les jeux, 30 images/s sur batterie, et ton fond normal revient après 15 s sans musique.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ DISCRETE ============ -->
+  <section class="section" id="discrete">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker" data-i18n="cKicker">Discrète par défaut</p>
+        <h2 data-i18n="cTitle">Là quand il faut. Invisible le reste du temps.</h2>
+      </div>
+      <div class="calm">
+        <div class="calm-item">
+          <div class="mini-bar" aria-hidden="true"><i class="mb-orange"></i></div>
+          <h3 data-i18n="c1t">Une barre de 5 px</h3>
+          <p class="dim" data-i18n="c1d">Au repos, l'island remonte en fine barre qui laisse passer les clics. Sa couleur dit l'état : orange quand l'agent travaille, jaune quand il t'attend, vert pour la musique.</p>
+        </div>
+        <div class="calm-item">
+          <svg class="ico calm-ico" aria-hidden="true"><use href="#i-gamepad"/></svg>
+          <h3 data-i18n="c2t">S'efface pendant les jeux</h3>
+          <p class="dim" data-i18n="c2d">Jeu en plein écran, vidéo en plein écran, Steam, Epic ou Riot : l'island se tait. Seules les approbations passent encore.</p>
+        </div>
+        <div class="calm-item">
+          <svg class="ico calm-ico" aria-hidden="true"><use href="#i-keyboard"/></svg>
+          <h3 data-i18n="c3t">Ne vole jamais ton clavier</h3>
+          <p class="dim" data-i18n="c3d">L'island ne prend pas le focus : ta saisie reste dans le terminal pendant que tu cliques.</p>
+        </div>
+        <div class="calm-item">
+          <svg class="ico calm-ico" aria-hidden="true"><use href="#i-globe"/></svg>
+          <h3 data-i18n="c4t">Dans ta langue</h3>
+          <p class="dim" data-i18n="c4d">Français, anglais, allemand, espagnol et chinois. Elle suit la langue de Windows.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INSTALL ============ -->
+  <section class="section section-alt" id="installer">
+    <div class="wrap install">
+      <div class="sec-head">
+        <p class="kicker" data-i18n="iKicker">Installer</p>
+        <h2 data-i18n="iTitle">Prête en une minute.</h2>
+        <p class="sec-lead" data-i18n="iLead">Une visite guidée s'ouvre au premier lancement. L'installeur garde les réglages de l'ancienne Windows Island.</p>
+      </div>
+      <ol class="steps">
+        <li><span class="n">1</span><div><b data-i18n="s1t">Télécharge l'installeur</b><p class="dim" data-i18n="s1d">.exe ou .msi, depuis la dernière version.</p></div></li>
+        <li><span class="n">2</span><div><b data-i18n="s2t">Lance Nacreo</b><p class="dim" data-i18n="s2d">Une étincelle apparaît en haut de l'écran.</p></div></li>
+        <li><span class="n">3</span><div><b data-i18n="s3t">Installe les hooks</b><p class="dim" data-i18n="s3d">Survole l'island, clique sur Installer. Tes hooks existants sont gardés, avec une sauvegarde.</p></div></li>
+        <li><span class="n">4</span><div><b data-i18n="s4t">Redémarre tes sessions</b><p class="dim" data-i18n="s4d">Claude Code, Codex ou Antigravity passent par l'island. Les mises à jour arrivent toutes seules.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="final">
+    <div class="wrap final-in">
+      <img src="assets/symbole.webp" alt="" width="96" height="96" class="final-logo">
+      <h2 data-i18n="fTitle">Donne une island à ton Windows.</h2>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" data-download href="https://github.com/aaronlbrn/nacreo-site/releases/latest">
+          <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>
+          <span data-i18n="cta">Télécharger pour Windows</span>
+        </a>
+        <a class="btn btn-ghost btn-lg" href="https://github.com/aaronlbrn/nacreo-site/releases">
+          <span data-i18n="ctaGithub">Toutes les versions</span>
+          <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+      <p class="hero-meta" data-i18n="fMeta">Windows 10 et 11 · x64</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="#top"><img src="assets/symbole.webp" alt="" width="24" height="24"><span>Nacreo</span></a>
+    <p class="dim" data-i18n="footNote">Nacreo n'est pas affilié à Apple, Anthropic, OpenAI ni Google. Les noms cités appartiennent à leurs propriétaires.</p>
+  </div>
+</footer>
+</body>
+</html>
